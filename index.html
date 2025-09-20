@@ -2,70 +2,81 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>Marine Corps Training School - BFT Tracker</title>
+  <title>Marine Corps BFT Elite Tracker</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <!-- Inter Font -->
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap" rel="stylesheet">
   <!-- Supabase JS SDK -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
   <style>
     :root {
-      --mc-green: #203f2b;
-      --mc-green-dark: #15251a;
-      --mc-gold: #e2c97a;
+      --mc-green: #1f2d24;
+      --mc-green-darker: #18231c;
+      --mc-gold: #ffd700;
       --mc-gold-deep: #b8973a;
-      --gradient: linear-gradient(135deg, var(--mc-green-dark) 0%, var(--mc-green) 60%, var(--mc-gold-deep) 100%);
-      --header-height: 64px;
-      --footer-height: 48px;
+      --mc-black: #181818;
+      --mc-grey: #2c322a;
+      --mc-gradient: linear-gradient(120deg, var(--mc-green-darker) 0%, var(--mc-green) 60%, var(--mc-gold-deep) 100%);
       --accent-star: #ffe066;
       --accent-glow: 0 0 24px 4px var(--mc-gold);
       --fail: #db4343;
       --pass: #2ec774;
       --merit: #f7c948;
-      --card-bg: rgba(32, 63, 43, 0.96);
+      --card-bg: rgba(32, 63, 43, 0.98);
       --input-bg: rgba(32, 63, 43, 0.7);
-      --input-border: 1px solid #3b5c3a;
-      --shimmer-1: rgba(226,201,122,0.18);
-      --shimmer-2: rgba(226,201,122,0.35);
-      --shimmer-3: rgba(32,63,43,0.2);
+      --input-border: 1.5px solid #3b5c3a;
+      --shimmer-1: rgba(226,201,122,0.23);
+      --shimmer-2: rgba(226,201,122,0.44);
+      --shimmer-3: rgba(32,63,43,0.11);
+      --header-height: 68px;
+      --footer-height: 44px;
+      --shadow-smooth: 0 2px 18px 0 rgba(226,201,122,0.10);
+      --gold-glow: 0 0 16px 0 var(--mc-gold);
+      --transition-fast: 0.15s;
     }
 
-    /* Gradient & Animated Overlays */
-    body {
+    html, body {
       margin: 0;
+      padding: 0;
       font-family: 'Inter', Arial, sans-serif;
-      background: var(--gradient);
+      background: var(--mc-gradient);
       min-height: 100vh;
       position: relative;
       overflow-x: hidden;
+      color: #fff;
+      letter-spacing: 0.01em;
+      scroll-behavior: smooth;
     }
     body::before {
-      /* Animated radial military grid overlay */
       content: "";
       position: fixed;
-      z-index: 0;
       inset: 0;
-      background: radial-gradient(circle at 50% 20%, var(--shimmer-2) 0%, transparent 80%),
-                  repeating-linear-gradient(0deg, var(--shimmer-3) 0px, var(--shimmer-3) 1px, transparent 1px, transparent 32px),
-                  repeating-linear-gradient(90deg, var(--shimmer-3) 0px, var(--shimmer-3) 1px, transparent 1px, transparent 32px);
-      animation: bgPulse 5s infinite alternate;
+      z-index: 0;
+      background: radial-gradient(circle at 60% 23%, var(--shimmer-2) 0%, transparent 72%),
+                  repeating-linear-gradient(0deg, var(--shimmer-3) 0px, var(--shimmer-3) 1px, transparent 1px, transparent 40px),
+                  repeating-linear-gradient(90deg, var(--shimmer-3) 0px, var(--shimmer-3) 1px, transparent 1px, transparent 40px);
+      animation: bgPulse 6s infinite alternate;
       pointer-events: none;
     }
     @keyframes bgPulse {
-      0% { opacity: 0.75; }
+      0% { opacity: 0.8; }
       100% { opacity: 1; }
     }
     .shimmer {
-      background: linear-gradient(120deg, var(--shimmer-1) 20%, var(--shimmer-2) 40%, transparent 100%);
-      animation: shimmerAnim 2.5s infinite linear;
-      opacity: 0.15;
+      background: linear-gradient(120deg, var(--shimmer-1) 20%, var(--shimmer-2) 45%, transparent 100%);
+      animation: shimmerAnim 2.8s infinite linear;
+      opacity: 0.17;
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
     }
     @keyframes shimmerAnim {
-      0% { background-position: -320px 0; }
-      100% { background-position: 320px 0; }
+      0% { background-position: -340px 0; }
+      100% { background-position: 340px 0; }
     }
 
-    /* Sticky Header */
+    /* Header */
     header {
       position: sticky;
       top: 0;
@@ -75,130 +86,162 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 0 1.6rem;
+      padding: 0 1.5rem;
       z-index: 10;
-      box-shadow: 0 2px 16px 0 rgba(226,201,122,0.1);
+      box-shadow: var(--shadow-smooth);
     }
     .logo {
-      height: 44px;
-      width: 44px;
+      height: 46px;
+      width: 46px;
       display: inline-block;
-      margin-right: 1rem;
+      margin-right: 1.2rem;
       filter: drop-shadow(0 0 8px var(--mc-gold));
-      animation: logoPulse 2s infinite alternate;
+      animation: logoPulse 2.4s infinite alternate;
+      border-radius: 50%;
+      background: var(--mc-black);
+      box-shadow: var(--gold-glow);
     }
     @keyframes logoPulse {
       0% { filter: drop-shadow(0 0 8px var(--mc-gold)); }
       100% { filter: drop-shadow(0 0 24px var(--mc-gold)); }
     }
     .main-title {
-      font-size: 1.4rem;
+      font-size: 1.35rem;
       font-weight: 900;
       text-transform: uppercase;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.09em;
       display: flex;
       align-items: center;
       position: relative;
-      gap: 0.5em;
+      gap: 0.47em;
+      text-shadow: 0 2px 14px var(--mc-gold-deep);
+      user-select: none;
     }
     .star-accent {
       color: var(--accent-star);
-      font-size: 1.35em;
-      animation: starTwinkle 1.2s infinite alternate;
+      font-size: 1.23em;
+      animation: starTwinkle 1.25s infinite alternate;
       filter: drop-shadow(0 0 6px var(--mc-gold));
+      text-shadow: 0 0 8px var(--mc-gold);
     }
     @keyframes starTwinkle {
-      0% { opacity: 0.8; }
+      0% { opacity: 0.7; }
       100% { opacity: 1; transform: scale(1.15); }
     }
     .header-glow {
       position: absolute;
       top: 0; left: 0; right: 0; height: 100%;
       pointer-events: none;
-      background: radial-gradient(circle at 70% 60%, var(--mc-gold) 0%, transparent 85%);
-      opacity: 0.12;
+      background: radial-gradient(circle at 75% 60%, var(--mc-gold) 0%, transparent 85%);
+      opacity: 0.13;
       z-index: -1;
     }
+    .logoutBtn {
+      background: var(--mc-green);
+      color: var(--mc-gold);
+      font-size: 1em;
+      border: 2px solid var(--mc-gold-deep);
+      border-radius: 8px;
+      padding: 0.4em 1em;
+      font-weight: 700;
+      text-transform: uppercase;
+      cursor: pointer;
+      margin-left: 1.2em;
+      transition: background var(--transition-fast), box-shadow var(--transition-fast);
+      box-shadow: var(--gold-glow);
+    }
+    .logoutBtn:hover {
+      background: var(--mc-gold-deep);
+      color: var(--mc-green);
+      box-shadow: 0 0 20px 1px var(--mc-gold);
+    }
 
-    /* Main Content */
     main {
       margin: 0 auto;
-      max-width: 480px;
-      padding: 1.2rem 1rem 4.5rem 1rem;
+      max-width: 490px;
+      padding: 1.5rem 1rem 4.5rem 1rem;
       min-height: calc(100vh - var(--header-height) - var(--footer-height));
       position: relative;
       z-index: 1;
     }
     section {
-      margin-bottom: 2.2rem;
+      margin-bottom: 2.5rem;
       background: var(--card-bg);
-      border-radius: 18px;
-      box-shadow: 0 2px 12px 0 rgba(226,201,122,0.04);
-      padding: 1.2rem 1rem;
+      border-radius: 20px;
+      box-shadow: var(--shadow-smooth);
+      padding: 1.5rem 1.2rem;
       position: relative;
       overflow: hidden;
+      border: 1.5px solid var(--mc-gold-deep);
     }
     section .section-title {
-      font-size: 1.08em;
-      font-weight: 600;
+      font-size: 1.13em;
+      font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.07em;
       color: var(--mc-gold);
       margin-bottom: 0.7em;
-      position: relative;
       display: flex;
       align-items: center;
-      gap: 0.3em;
+      gap: 0.31em;
+      text-shadow: 0 2px 12px var(--mc-gold);
+      user-select: none;
     }
     .section-title .star-accent {
-      font-size: 1em;
+      font-size: 1.07em;
       margin-left: 0.2em;
     }
 
-    /* Forms & Inputs */
     form {
       display: flex;
       flex-direction: column;
-      gap: 0.65em;
+      gap: 0.7em;
     }
     label {
       font-weight: 600;
       color: var(--mc-gold);
-      font-size: 0.99em;
+      font-size: 1em;
       margin-bottom: 0.2em;
+      text-shadow: 0 0 8px var(--mc-gold-deep);
     }
     input, select, button, textarea {
       font-family: 'Inter', Arial, sans-serif;
       font-size: 1em;
-      border-radius: 7px;
+      border-radius: 8px;
       border: var(--input-border);
-      padding: 0.63em 0.88em;
+      padding: 0.7em 1em;
       background: var(--input-bg);
       color: #fff;
       outline: none;
-      transition: border 0.2s;
+      transition: border var(--transition-fast), box-shadow var(--transition-fast);
+      box-shadow: 0 1px 6px 0 var(--mc-gold-deep);
     }
     input:focus, select:focus, textarea:focus {
       border-color: var(--mc-gold);
+      box-shadow: var(--gold-glow);
     }
     button {
       background: linear-gradient(90deg, var(--mc-gold-deep) 0%, var(--mc-gold) 100%);
       color: #1a2212;
-      font-weight: 700;
+      font-weight: 800;
       text-transform: uppercase;
       border: none;
-      box-shadow: 0 0 6px 0 var(--mc-gold-deep);
+      box-shadow: var(--gold-glow);
       cursor: pointer;
-      transition: box-shadow 0.15s;
+      transition: box-shadow var(--transition-fast), background var(--transition-fast);
+      border-radius: 8px;
     }
     button:active {
-      box-shadow: 0 0 14px 2px var(--mc-gold);
+      box-shadow: 0 0 20px 3px var(--mc-gold);
+      background: var(--mc-gold-deep);
+      color: var(--mc-green);
     }
     .btn-secondary {
       background: var(--mc-green);
       color: var(--mc-gold);
-      border: 1px solid var(--mc-gold);
+      border: 1.5px solid var(--mc-gold);
       box-shadow: none;
+      font-weight: 700;
     }
 
     /* Auth UI */
@@ -211,28 +254,34 @@
     .auth-tabs {
       display: flex;
       gap: 0.7em;
-      margin-bottom: 0.9em;
+      margin-bottom: 1em;
+      justify-content: center;
     }
     .auth-tab {
-      padding: 0.5em 1.1em;
-      border-radius: 6px;
-      font-weight: 600;
-      background: var(--mc-green-dark);
+      padding: 0.6em 1.3em;
+      border-radius: 8px;
+      font-weight: 700;
+      background: var(--mc-green-darker);
       color: var(--mc-gold);
-      border: 1px solid transparent;
+      border: 1.5px solid transparent;
       cursor: pointer;
-      transition: background 0.2s, border 0.2s;
+      transition: background var(--transition-fast), border var(--transition-fast);
+      font-size: 1em;
+      box-shadow: var(--gold-glow);
     }
     .auth-tab.active {
       background: var(--mc-gold-deep);
       color: #203f2b;
-      border: 1px solid var(--mc-gold);
+      border: 1.5px solid var(--mc-gold);
+      box-shadow: 0 0 20px 2px var(--mc-gold);
     }
     #auth-error {
       color: var(--fail);
-      font-weight: 600;
+      font-weight: 700;
       margin-top: 0.5em;
       text-align: center;
+      letter-spacing: 0.04em;
+      font-size: 1.05em;
     }
 
     /* Profile UI */
@@ -243,12 +292,12 @@
       display: block;
     }
     .profile-photo {
-      width: 88px;
-      height: 88px;
+      width: 96px;
+      height: 96px;
       border-radius: 50%;
       object-fit: cover;
-      border: 2px solid var(--mc-gold);
-      box-shadow: 0 0 12px 2px var(--mc-gold);
+      border: 2.5px solid var(--mc-gold);
+      box-shadow: 0 0 18px 3px var(--mc-gold);
       margin-bottom: 0.7em;
       background: #1a2212;
       display: block;
@@ -256,12 +305,15 @@
     }
     .photo-actions {
       display: flex;
-      gap: 0.6em;
-      margin-bottom: 1em;
+      gap: 0.85em;
+      margin-bottom: 1.1em;
+      justify-content: center;
     }
     .photo-upload-btn, .photo-remove-btn {
-      font-size: 0.89em;
-      padding: 0.33em 0.7em;
+      font-size: 0.97em;
+      padding: 0.37em 1.1em;
+      border-radius: 7px;
+      box-shadow: 0 0 8px 0 var(--mc-gold-deep);
     }
 
     /* BFT Entry UI */
@@ -274,23 +326,29 @@
     .input-group {
       display: flex;
       gap: 1em;
+      flex-wrap: wrap;
     }
     .form-note {
-      font-size: 0.92em;
-      color: #c5a94d;
+      font-size: 0.97em;
+      color: #f7c948;
       margin-top: 0.35em;
+      font-weight: 600;
+      text-shadow: 0 0 8px var(--mc-gold-deep);
     }
     .calc-result {
       font-size: 1.08em;
       color: var(--pass);
-      font-weight: 700;
+      font-weight: 800;
       margin-top: 0.35em;
+      text-shadow: 0 0 12px var(--pass);
     }
     .calc-result.fail {
       color: var(--fail);
+      text-shadow: 0 0 14px var(--fail);
     }
     .calc-result.merit {
       color: var(--merit);
+      text-shadow: 0 0 14px var(--merit);
     }
 
     /* Records Display */
@@ -303,7 +361,7 @@
     .record-grid {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 1.1em;
+      gap: 1.3em;
     }
     @media (min-width: 600px) {
       .record-grid {
@@ -311,41 +369,48 @@
       }
     }
     .record-card {
-      background: var(--mc-green-dark);
+      background: var(--mc-green-darker);
       border-radius: 12px;
       border: 2px solid var(--mc-gold);
-      box-shadow: 0 2px 9px 0 rgba(226,201,122,0.07);
-      padding: 1em;
+      box-shadow: var(--shadow-smooth);
+      padding: 1.1em;
       position: relative;
       color: #fff;
       display: flex;
       flex-direction: column;
-      gap: 0.3em;
+      gap: 0.36em;
+      transition: box-shadow var(--transition-fast);
+      overflow: hidden;
+    }
+    .record-card:hover {
+      box-shadow: 0 4px 32px 2px var(--mc-gold);
+      z-index: 2;
     }
     .record-status {
-      font-size: 0.95em;
-      font-weight: 700;
-      border-radius: 6px;
-      padding: 0.15em 0.56em;
+      font-size: 0.97em;
+      font-weight: 800;
+      border-radius: 7px;
+      padding: 0.18em 0.67em;
       color: #203f2b;
       position: absolute;
       top: 1em; right: 1em;
       background: var(--pass);
-      box-shadow: 0 0 6px 0 var(--pass);
+      box-shadow: 0 0 11px 2px var(--pass);
+      letter-spacing: 0.04em;
     }
     .record-status.fail {
       background: var(--fail);
-      box-shadow: 0 0 6px 0 var(--fail);
+      box-shadow: 0 0 11px 2px var(--fail);
       color: #fff;
     }
     .record-status.merit {
       background: var(--merit);
-      box-shadow: 0 0 6px 0 var(--merit);
+      box-shadow: 0 0 11px 2px var(--merit);
       color: #203f2b;
     }
     .record-badges {
       display: flex;
-      gap: 0.3em;
+      gap: 0.38em;
       margin-top: 0.25em;
     }
     .badge {
@@ -353,47 +418,57 @@
       color: #203f2b;
       font-weight: 700;
       border-radius: 5px;
-      padding: 0.12em 0.55em;
-      font-size: 0.92em;
-      box-shadow: 0 0 4px 0 var(--mc-gold-deep);
+      padding: 0.15em 0.6em;
+      font-size: 0.95em;
+      box-shadow: 0 0 6px 0 var(--mc-gold-deep);
+      letter-spacing: 0.03em;
     }
     .badge.merit {
       background: var(--merit);
       color: #203f2b;
-      box-shadow: 0 0 8px 0 var(--merit);
+      box-shadow: 0 0 12px 0 var(--merit);
     }
     .badge.fail {
       background: var(--fail);
       color: #fff;
-      box-shadow: 0 0 8px 0 var(--fail);
+      box-shadow: 0 0 12px 0 var(--fail);
     }
     .record-actions {
       display: flex;
       gap: 0.7em;
-      margin-top: 0.4em;
+      margin-top: 0.5em;
+      justify-content: flex-end;
     }
     .record-actions button {
-      font-size: 0.87em;
-      padding: 0.25em 0.7em;
+      font-size: 0.91em;
+      padding: 0.27em 1em;
+      border-radius: 7px;
+      font-weight: 700;
+      box-shadow: 0 0 6px 0 var(--mc-gold-deep);
+      letter-spacing: 0.02em;
     }
     .filter-row {
       display: flex;
-      gap: 0.5em;
+      gap: 0.7em;
       align-items: center;
-      margin-bottom: 1.1em;
+      margin-bottom: 1.4em;
+      flex-wrap: wrap;
     }
     .filter-row select {
       flex: 1;
+      min-width: 100px;
     }
     .summary-row {
       background: var(--mc-green);
       color: var(--mc-gold);
-      font-weight: 700;
-      border-radius: 7px;
-      padding: 0.5em 1em;
+      font-weight: 800;
+      border-radius: 10px;
+      padding: 0.6em 1em;
       margin-bottom: 1em;
-      font-size: 1em;
-      box-shadow: 0 0 4px 0 var(--mc-gold);
+      font-size: 1.06em;
+      box-shadow: 0 0 8px 0 var(--mc-gold-deep);
+      letter-spacing: 0.04em;
+      text-align: center;
     }
 
     /* Notifications */
@@ -404,39 +479,40 @@
       transform: translateX(-50%);
       min-width: 180px;
       max-width: 95vw;
-      padding: 0.85em 1.3em;
+      padding: 1em 1.4em;
       background: linear-gradient(90deg, var(--mc-gold-deep), var(--mc-gold));
       color: #203f2b;
-      font-weight: 700;
-      border-radius: 13px;
+      font-weight: 800;
+      border-radius: 14px;
       box-shadow: 0 2px 16px 0 var(--mc-gold);
       z-index: 99;
       display: none;
       text-align: center;
+      font-size: 1.06em;
       animation: notifyPulse 1.2s;
     }
     @keyframes notifyPulse {
       0% { opacity: 0; transform: scale(0.8) translateX(-50%);}
-      30% { opacity: 0.9; transform: scale(1.05) translateX(-50%);}
+      30% { opacity: 0.9; transform: scale(1.08) translateX(-50%);}
       100% { opacity: 1; transform: scale(1) translateX(-50%);}
     }
     #loading-bar {
       position: fixed;
-      top: calc(var(--header-height) + 44px);
+      top: calc(var(--header-height) + 50px);
       left: 50%;
       transform: translateX(-50%);
       min-width: 160px;
       max-width: 90vw;
-      padding: 0.7em 1.0em;
-      background: linear-gradient(90deg, var(--mc-green-dark), var(--mc-green));
+      padding: 0.8em 1.1em;
+      background: linear-gradient(90deg, var(--mc-green-darker), var(--mc-green));
       color: var(--mc-gold);
-      font-weight: 600;
-      border-radius: 11px;
-      box-shadow: 0 2px 12px 0 var(--mc-gold);
+      font-weight: 700;
+      border-radius: 12px;
+      box-shadow: 0 2px 14px 0 var(--mc-gold);
       z-index: 99;
       display: none;
       text-align: center;
-      font-size: 1em;
+      font-size: 1.04em;
       animation: loadingPulse 2s infinite alternate;
     }
     @keyframes loadingPulse {
@@ -454,45 +530,47 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 0.96em;
+      font-size: 1em;
       z-index: 10;
-      box-shadow: 0 -2px 12px 0 rgba(226,201,122,0.07);
-      letter-spacing: 0.06em;
+      box-shadow: 0 -2px 14px 0 rgba(226,201,122,0.08);
+      letter-spacing: 0.07em;
+      font-weight: 700;
+      text-shadow: 0 0 12px var(--mc-gold-deep);
     }
     footer .footer-light {
       position: absolute;
       left: 0; right: 0; top: 0; height: 100%;
       pointer-events: none;
-      background: radial-gradient(circle at 40% 60%, var(--mc-gold) 0%, transparent 85%);
+      background: radial-gradient(circle at 40% 60%, var(--mc-gold) 0%, transparent 82%);
       opacity: 0.09;
       z-index: -1;
     }
 
     /* Misc */
     .hidden { display: none !important; }
-    .flex-row { display: flex; gap: 1em; }
-    .gap-sm { gap: 0.55em; }
-    .w-100 { width: 100%; }
-    .mt-1 { margin-top: 1em; }
-    .mt-2 { margin-top: 2em; }
-    .mb-1 { margin-bottom: 1em; }
     .center { text-align: center; }
-    @media (max-width: 480px) {
-      main { padding: 0.7rem 0.25rem 3.6rem 0.25rem; }
+    .mt-1 { margin-top: 1em; }
+    .mb-1 { margin-bottom: 1em; }
+    @media (max-width: 520px) {
+      main { padding: 0.8rem 0.2rem 3.7rem 0.2rem; }
       header, footer { padding: 0 0.7rem; }
+    }
+    ::selection {
+      background: var(--mc-gold);
+      color: var(--mc-green-darker);
     }
   </style>
 </head>
 <body>
   <header>
-    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/69/Emblem_of_the_United_States_Marine_Corps.svg/88px-Emblem_of_the_United_States_Marine_Corps.svg.png" class="logo" alt="Marine Corps Logo">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/69/Emblem_of_the_United_States_Marine_Corps.svg/88px-Emblem_of_the_United_States_Marine_Corps.svg.png" class="logo" alt="Marine Corps Logo" />
     <div class="main-title">
-      <span>Marine Corps Training School</span>
+      <span>Marine Corps BFT Elite Tracker</span>
       <span class="star-accent">&#9733;</span>
-      <span>BFT Tracker</span>
+      <span>2025</span>
       <div class="header-glow"></div>
     </div>
-    <button id="logoutBtn" class="btn-secondary hidden" style="font-size:0.95em;">LOGOUT</button>
+    <button id="logoutBtn" class="logoutBtn hidden">LOGOUT</button>
   </header>
 
   <div class="shimmer"></div>
@@ -636,44 +714,50 @@
   <div id="loading-bar"></div>
 
   <footer>
-    <span>Marine Corps Training School BFT Tracker &copy; 2025</span>
+    <span>Marine Corps BFT Elite Tracker &copy; 2025</span>
     <span class="footer-light"></span>
     <span style="margin-left:1em;font-weight:400;font-size:0.95em;">Design by mcpscmcts-spec</span>
   </footer>
 
   <script>
     // --- CONFIG ---
-    const SUPABASE_URL = 'https://axshskxwnjudlywhozhq.supabase.coe';
-    const SUPABASE_KEY = 'yJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImF4c2hza3h3bmp1ZGx5d2hvemhxIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTgzOTIzMDMsImV4cCI6MjA3Mzk2ODMwM30.tu3dNvFNGZeKgVK74LuQloeMtDVP3k1q3DRBrIncs3Q'; // Replace with your project anon key
-    const PROFILE_BUCKET = 'profile-photos'; // Supabase storage bucket
-
+    const SUPABASE_URL = 'https://axshskxwnjudlywhozhq.supabase.co';
+    const SUPABASE_KEY = 'yJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImF4c2hza3h3bmp1ZGx5d2hvemhxIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTgzOTIzMDMsImV4cCI6MjA3Mzk2ODMwM30.tu3dNvFNGZeKgVK74LuQloeMtDVP3k1q3DRBrIncs3Q';
+    const PROFILE_BUCKET = 'profile-photos';
     const FIXED_DOMAIN = '@mctrain.school';
+
     // --- Supabase Client ---
     const supabase = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
     // --- UI Element Refs ---
-    const el = {};
-    [
-      'authSection','profileSection','bftSection','recordsSection','notifyBar','loadingBar','logoutBtn',
-      'tabSignin','tabSignup','signinForm','signupForm','authError',
-      'signupRank','signupName','signupUnit','signupServiceNumber','signupPassword',
-      'signinServiceNumber','signinPassword',
-      'profileForm','profilePhoto','profilePhotoUpload','profilePhotoPreview','photoUploadBtn','photoRemoveBtn',
-      'profileServiceNumber','profileRank','profileName','profileUnit',
-      'bftForm','bftDate','bftAge','bftPushups','bftSitups','bftRunMin','bftRunSec','bftCalcResult',
-      'recordsSection','recordGrid','summaryRow','yearFilter','exportBtn','clearBtn'
-    ].forEach(id => el[id.replace(/[A-Z]/g, m => '-' + m.toLowerCase()).replace(/^-/, '')] = document.getElementById(id));
+    function $(id) { return document.getElementById(id); }
+    const el = {
+      authSection: $('auth-section'), profileSection: $('profile-section'),
+      bftSection: $('bft-section'), recordsSection: $('records-section'),
+      notifyBar: $('notify-bar'), loadingBar: $('loading-bar'), logoutBtn: $('logoutBtn'),
+      tabSignin: $('tab-signin'), tabSignup: $('tab-signup'), signinForm: $('signin-form'),
+      signupForm: $('signup-form'), authError: $('auth-error'), signupRank: $('signup-rank'),
+      signupName: $('signup-name'), signupUnit: $('signup-unit'), signupServiceNumber: $('signup-service-number'),
+      signupPassword: $('signup-password'), signinServiceNumber: $('signin-service-number'),
+      signinPassword: $('signin-password'), profileForm: $('profile-form'),
+      profilePhoto: $('profile-photo'), profilePhotoUpload: $('profile-photo-upload'),
+      photoUploadBtn: $('photo-upload-btn'), photoRemoveBtn: $('photo-remove-btn'),
+      profileServiceNumber: $('profile-service-number'), profileRank: $('profile-rank'),
+      profileName: $('profile-name'), profileUnit: $('profile-unit'), bftForm: $('bft-form'),
+      bftDate: $('bft-date'), bftAge: $('bft-age'), bftPushups: $('bft-pushups'), bftSitups: $('bft-situps'),
+      bftRunMin: $('bft-run-min'), bftRunSec: $('bft-run-sec'), bftCalcResult: $('bft-calc-result'),
+      recordGrid: $('record-grid'), summaryRow: $('summary-row'), yearFilter: $('year-filter'),
+      exportBtn: $('exportBtn'), clearBtn: $('clearBtn')
+    };
 
-    // --- Section Show/Hide ---
     function showSection(sectionName) {
       ['authSection','profileSection','bftSection','recordsSection'].forEach(s => {
-        el[s.replace(/[A-Z]/g, m => '-' + m.toLowerCase()).replace(/^-/, '')].classList.remove('active');
+        el[s].classList.remove('active');
       });
-      el[sectionName.replace(/[A-Z]/g, m => '-' + m.toLowerCase()).replace(/^-/, '')].classList.add('active');
+      el[sectionName].classList.add('active');
     }
 
-    // --- Notify & Loading ---
-    function notify(msg, timeout=2500) {
+    function notify(msg, timeout=2600) {
       el.notifyBar.textContent = msg;
       el.notifyBar.style.display = '';
       setTimeout(() => { el.notifyBar.style.display = 'none'; }, timeout);
@@ -709,7 +793,7 @@
         el.authError.textContent = "Sign in failed: " + (error.message || "Check service number/password.");
         return false;
       }
-      return data.user;
+      return data?.user || true;
     }
     async function signUp(serviceNumber, password, rank, name, unit) {
       loading(true, "Signing up...");
@@ -723,7 +807,7 @@
       // Insert profile record
       let { error: pError } = await supabase
         .from('profiles')
-        .upsert([{ service_number: serviceNumber, rank, name, unit }]);
+        .upsert([{ service_number: serviceNumber, rank, name, unit }], { onConflict: 'service_number' });
       loading(false);
       if (pError) {
         el.authError.textContent = "Profile save error: " + pError.message;
@@ -761,7 +845,6 @@
     // --- Persistent Login ---
     async function afterAuth() {
       el.logoutBtn.classList.remove('hidden');
-      showSection('profileSection');
       let user = await getCurrentUser();
       if (!user) { logout(); return; }
       let sn = user.email.replace(FIXED_DOMAIN, '');
@@ -792,18 +875,15 @@
       loading(false);
       if (error || !data) {
         notify("Profile not found. Please complete your profile.");
-        Object.assign(el, {
-          profileServiceNumber: sn,
-          profileRank: '',
-          profileName: '',
-          profileUnit: ''
-        });
+        el.profileServiceNumber.value = sn;
+        el.profileRank.value = '';
+        el.profileName.value = '';
+        el.profileUnit.value = '';
       } else {
         el.profileServiceNumber.value = data.service_number;
         el.profileRank.value = data.rank;
         el.profileName.value = data.name;
         el.profileUnit.value = data.unit;
-        // Load photo
         await loadProfilePhoto(sn);
       }
     }
@@ -816,7 +896,7 @@
       loading(true, "Saving profile...");
       let { error } = await supabase
         .from('profiles')
-        .upsert([{ service_number: sn, rank, name, unit }]);
+        .upsert([{ service_number: sn, rank, name, unit }], { onConflict: 'service_number' });
       loading(false);
       if (!error) {
         notify("Profile saved.");
@@ -892,6 +972,7 @@
     });
 
     // --- BFT Record Entry ---
+    let editingRecordId = null;
     el.bftForm.addEventListener('submit', async e => {
       e.preventDefault();
       let user = await getCurrentUser();
@@ -904,19 +985,38 @@
       let runMin = parseInt(el.bftRunMin.value);
       let runSec = parseInt(el.bftRunSec.value);
       if (!date || !age || !pushUps || !sitUps || runMin === null || runSec === null) return;
-      loading(true, "Saving record...");
-      let { error } = await supabase
-        .from('records')
-        .insert([{ service_number: sn, date, age, push_ups: pushUps, sit_ups: sitUps, run_minutes: runMin, run_seconds: runSec }]);
-      loading(false);
-      if (!error) {
-        notify("Record added.");
-        await loadRecords(sn);
-        showSection('recordsSection');
-        el.bftForm.reset();
-        el.bftCalcResult.textContent = '';
+
+      if (editingRecordId) {
+        loading(true, "Updating record...");
+        let { error } = await supabase.from('records').update({
+          date, age, push_ups: pushUps, sit_ups: sitUps, run_minutes: runMin, run_seconds: runSec
+        }).eq('id', editingRecordId);
+        loading(false);
+        if (!error) {
+          notify("Record updated.");
+          editingRecordId = null;
+          await loadRecords(sn);
+          showSection('recordsSection');
+          el.bftForm.reset();
+          el.bftCalcResult.textContent = '';
+        } else {
+          notify("Update error: " + error.message);
+        }
       } else {
-        notify("Error saving record: " + error.message);
+        loading(true, "Saving record...");
+        let { error } = await supabase
+          .from('records')
+          .insert([{ service_number: sn, date, age, push_ups: pushUps, sit_ups: sitUps, run_minutes: runMin, run_seconds: runSec }]);
+        loading(false);
+        if (!error) {
+          notify("Record added.");
+          await loadRecords(sn);
+          showSection('recordsSection');
+          el.bftForm.reset();
+          el.bftCalcResult.textContent = '';
+        } else {
+          notify("Error saving record: " + error.message);
+        }
       }
     });
 
@@ -937,21 +1037,22 @@
     }
     function renderRecords(records) {
       // Year filter
-      let years = [...new Set(records.map(r => r.date.slice(0,4)))].sort().reverse();
+      let years = [...new Set(records.map(r => r.date ? r.date.slice(0,4) : ''))].filter(Boolean).sort().reverse();
       el.yearFilter.innerHTML = "<option value=''>All Years</option>" + years.map(y => `<option value="${y}">${y}</option>`).join('');
       // Filter
       let year = el.yearFilter.value;
-      if (year) records = records.filter(r => r.date.slice(0,4) === year);
+      let filteredRecords = year ? records.filter(r => r.date.slice(0,4) === year) : records;
       // Summary
       let stats = { pass:0, merit:0, fail:0 };
-      records.forEach(r => {
+      filteredRecords.forEach(r => {
         let res = calcBFTResult(r.push_ups, r.sit_ups, r.run_minutes, r.run_seconds);
         stats[res.class]++;
       });
-      el.summaryRow.innerHTML = `Pass: ${stats.pass} | Merit: <span class='badge merit'>${stats.merit}</span> | Fail: <span class='badge fail'>${stats.fail}</span>`;
-      el.summaryRow.classList.toggle('hidden', records.length === 0);
+      el.summaryRow.innerHTML = 
+        `Pass: <span class='badge'>${stats.pass}</span> | Merit: <span class='badge merit'>${stats.merit}</span> | Fail: <span class='badge fail'>${stats.fail}</span>`;
+      el.summaryRow.classList.toggle('hidden', filteredRecords.length === 0);
       // Cards
-      el.recordGrid.innerHTML = records.length ? records.map(rec => {
+      el.recordGrid.innerHTML = filteredRecords.length ? filteredRecords.map(rec => {
         let res = calcBFTResult(rec.push_ups, rec.sit_ups, rec.run_minutes, rec.run_seconds);
         let statusClass = `record-status ${res.class}`;
         let badge = res.class === 'merit' ? "<span class='badge merit'>Merit</span>" :
@@ -996,30 +1097,7 @@
       el.bftRunMin.value = data.run_minutes;
       el.bftRunSec.value = data.run_seconds;
       updateBFTCalc();
-      el.bftForm.onsubmit = async function(e) {
-        e.preventDefault();
-        let date = el.bftDate.value;
-        let age = parseInt(el.bftAge.value);
-        let pushUps = parseInt(el.bftPushups.value);
-        let sitUps = parseInt(el.bftSitups.value);
-        let runMin = parseInt(el.bftRunMin.value);
-        let runSec = parseInt(el.bftRunSec.value);
-        loading(true, "Updating record...");
-        let { error } = await supabase.from('records').update({
-          date, age, push_ups: pushUps, sit_ups: sitUps, run_minutes: runMin, run_seconds: runSec
-        }).eq('id', id);
-        loading(false);
-        if (!error) {
-          notify("Record updated.");
-          await loadRecords(sn);
-          showSection('recordsSection');
-          el.bftForm.reset();
-          el.bftCalcResult.textContent = '';
-          el.bftForm.onsubmit = null; // restore default
-        } else {
-          notify("Update error: " + error.message);
-        }
-      };
+      editingRecordId = id;
     };
     window.deleteRecord = async function(id) {
       if (!confirm("Delete this record?")) return;
@@ -1104,8 +1182,6 @@
     window.addEventListener('unhandledrejection', function(e) {
       notify("Error: " + (e.reason?.message || e.reason), 4000);
     });
-
-    // --- End ---
   </script>
 </body>
 </html>
